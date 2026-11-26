@@ -7,6 +7,8 @@ import { PatrolPanel } from "@/features/patrol";
 import { AlertPanel, visibleCells } from "@/features/alert";
 import { EventLog, MissionPanel, phaseLabels } from "@/features/mission";
 import type { Command, Stance } from "@/shared/world";
+import type { TrailState, GuardMemory } from "@/features/trail";
+import type { TrailVerdict } from "@/features/patrol";
 import { applyCommand, startSession } from "./session";
 
 const session = shallowRef(startSession());
@@ -15,6 +17,10 @@ const mapGuards = computed(() => session.value.guards.map((guard) => ({
   id: guard.route.id, cell: guard.cell, facing: guard.facing, mode: guard.mode, target: guard.target
 })));
 const visibility = computed(() => visibleCells(archive, mapGuards.value));
+const guardMemories = computed<Readonly<Record<string, GuardMemory>>>(() =>
+  Object.fromEntries(session.value.guards.map((guard) => [guard.route.id, guard.memory])));
+const trail = computed<TrailState>(() => session.value.trail);
+const verdicts = computed<Readonly<Record<string, TrailVerdict>>>(() => session.value.verdicts);
 
 function send(command: Command) {
   session.value = applyCommand(session.value, command);
@@ -52,6 +58,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
     <div class="workspace-columns">
       <section class="board" aria-label="行动区">
         <SceneMap :level="archive" :player="session.actor" :guards="mapGuards" :visibility="visibility"
+          :trail="session.trail" :guard-memories="guardMemories" :verdicts="session.verdicts"
           :secured="session.objective.securedAt !== null" />
         <MapLegend />
         <PlayerControls :actor="session.actor" :finished="finished" @command="send" @stance="setStance" />

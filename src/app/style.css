@@ -54,6 +54,23 @@ h1 { font: 700 29px/1.2 "Barlow Condensed", "PingFang SC", sans-serif; }
 .exit-marker, .exit-flag { color: #9ab8ae; }
 .exit-marker.ready, .exit-flag.ready { color: var(--cyan); }
 .clue-marker { color: var(--warn); }
+/* 软垫足迹：只呈现鞋尖朝向与大致新旧，不暴露脚步身份 */
+.print { position: absolute; inset: 0; display: grid; place-items: center; z-index: 0; pointer-events: none; }
+.print-arrow { width: 78%; height: 78%; transform: rotate(var(--facing)); stroke-width: 2.2; }
+.print.wear-1 .print-arrow { color: #d9ef9b; opacity: .95; }
+.print.wear-2 .print-arrow { color: #b9cf86; opacity: .72; }
+.print.wear-3 .print-arrow { color: #8fa06a; opacity: .55; }
+.print.remembered { border: 1px dashed #7fb7d0; }
+.print.remembered .print-arrow { color: #8fc6dd; opacity: .42; }
+/* 交叉口推理出的可追续段：记忆支撑的段用空心、淡化样式 */
+.lead { position: absolute; right: 6%; bottom: 4%; z-index: 1; display: grid; place-items: center;
+  width: 38%; height: 38%; border: 1px dashed var(--cyan); border-radius: 40%; background: #12201fcc; }
+.lead-icon { width: 70%; height: 70%; color: var(--cyan); stroke-width: 1.8; }
+.lead.dash { border-color: var(--warn); }
+.lead.dash .lead-icon { color: var(--warn); }
+.lead.faded { border-style: dotted; background: #10171ab8; }
+.lead.faded .lead-icon { opacity: .45; }
+.lead[data-guard="B"] { transform: scale(.82); }
 .unit { position: absolute; display: grid; place-items: center; height: 63%; width: 63%; color: #272421; font-size: 12px; font-weight: bold; z-index: 1; }
 .unit .indicator { width: 73%; height: 73%; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(var(--facing)) translateY(-91%); }
 .unit.guard { background: #ef9d7b; border: 1px solid #ffd0ae; border-radius: 26%; }
@@ -65,6 +82,9 @@ h1 { font: 700 29px/1.2 "Barlow Condensed", "PingFang SC", sans-serif; }
 .map-legend { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 13px 1px; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--edge); }
 .map-legend li { display: flex; gap: 6px; align-items: center; }
 .map-legend svg, .legend-token { width: 13px; height: 13px; color: var(--lime); }
+.legend-print { width: 15px; height: 15px; color: #b9cf86; }
+.memory-token { border: 1px dashed #7fb7d0; background: #1a2a30; }
+.lead-token { border: 1px dashed var(--cyan); border-radius: 40%; background: #12201f; }
 .player-token { border-radius: 50%; background: var(--cyan); }
 .guard-token { background: var(--warn); border-radius: 3px; }
 .sight-token { background: #754b3c; border: 1px solid #b37357; }

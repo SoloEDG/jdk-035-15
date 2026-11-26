@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "typecheck": "vue-tsc --noEmit", "build": "vite build" },
+  "scripts": { "dev": "vite", "typecheck": "vue-tsc --noEmit", "build": "vite build", "test:logic": "mkdir -p node_modules/.cache && esbuild tests/trail.logic.test.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.cache/trail-test.mjs && node node_modules/.cache/trail-test.mjs", "test:session": "mkdir -p node_modules/.cache && esbuild tests/session.integration.test.ts --bundle --platform=node --format=esm --alias:@=./src --loader:.vue=empty --outfile=node_modules/.cache/session-test.mjs && node node_modules/.cache/session-test.mjs", "test": "npm run test:logic && npm run test:session" },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.8",
     "@fontsource/ibm-plex-mono": "^5.2.7",

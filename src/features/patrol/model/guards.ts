@@ -1,5 +1,6 @@
 import type { Cell, Direction } from "@/shared/grid";
 import type { GuardMode, GuardRoute, Level } from "@/shared/world";
+import { createMemory, type GuardMemory } from "@/features/trail";
 
 export interface Guard {
   readonly route: GuardRoute;
@@ -9,6 +10,8 @@ export interface Guard {
   readonly nextPoint: number;
   readonly target: Cell | null;
   readonly searchLeft: number;
+  /** 该守卫亲眼见过的软垫足迹记忆，独立于现场，不被玩家覆盖现场所擦除。 */
+  readonly memory: GuardMemory;
 }
 
 export const modeLabels: Record<GuardMode, string> = {
@@ -23,6 +26,7 @@ export function createGuards(level: Level): Guard[] {
     mode: "patrol",
     nextPoint: 1 % route.points.length,
     target: null,
-    searchLeft: 0
+    searchLeft: 0,
+    memory: createMemory()
   }));
 }

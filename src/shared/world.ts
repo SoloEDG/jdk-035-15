@@ -32,6 +32,8 @@ export interface Clue {
 export interface Footstep {
   readonly cell: Cell;
   readonly volume: number;
+  /** 该次落脚的鞋尖朝向，按从上一格到本格的行进方向逐格记录。 */
+  readonly facing: Direction;
 }
 
 export interface GuardPerception {

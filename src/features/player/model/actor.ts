@@ -31,7 +31,7 @@ export function resolveCommand(level: Level, actor: Actor, command: Command, occ
     cell = next;
     crossed.push(cell);
     const volume = Math.max(0, stance.volume + terrainRules[terrainAt(level, cell)].noise);
-    if (volume > 0) footsteps.push({ cell, volume });
+    if (volume > 0) footsteps.push({ cell, volume, facing: command.direction });
     if (occupied.some((position) => sameCell(position, cell))) break;
   }
   if (!crossed.length) return null;
